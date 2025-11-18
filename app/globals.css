@@ -1,17 +1,24 @@
-@import "tailwindcss";
+/* === Activate Tailwind (Wajib untuk Next.js!) === */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* === Custom CSS Variables === */
 :root {
   --background: #ffffff;
   --foreground: #171717;
 }
 
-@theme inline {
+/* === Optional Custom Theme Mapping === */
+/* Bisa dipakai di CSS biasa, bukan Tailwind core */
+:root {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans, Arial, sans-serif);
+  --font-mono: var(--font-geist-mono, monospace);
 }
 
+/* === Dark Mode Support === */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -19,8 +26,11 @@
   }
 }
 
+/* === Global Body Styling === */
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
 }
